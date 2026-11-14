@@ -19,6 +19,19 @@ class LeFormatter {
 		return (this.#cardsData ??= pfConfigs.cacheCards());
 	}
 
+	// #region Detect
+
+	/** @param {string} prompt @returns {boolean} */
+	static #isJSON(prompt) {
+		const text = prompt.split(/(?<=\})[\.\,\s]*\</)[0].trim(); // Ignore LoRAs
+		try {
+			JSON.parse(text);
+			return true;
+		} catch {
+			return false;
+		}
+	}
+
 	// #region Pipeline
 
 	/**
@@ -29,6 +42,8 @@ class LeFormatter {
 	 * @param {boolean} appendComma
 	 */
 	static formatPipeline(textArea, dedupe, rmUnderscore, autoRefresh, appendComma) {
+		if (this.#isJSON(textArea.value)) return; // Structured Prompt
+
 		const lines = textArea.value.split("\n").map((line) => this.formatString(line, dedupe, rmUnderscore));
 
 		if (!appendComma) textArea.value = lines.join("\n");
@@ -237,6 +252,7 @@ class LeFormatter {
 		field.addEventListener("paste", (event) => {
       /** @type {string} */ let paste = (event.clipboardData || window.clipboardData).getData("text");
 			if ([...paste.matchAll(paramPatterns)].length > 3) return; // Infotext
+			if (this.#isJSON(paste)) return; // Structured Prompt
 
 			event.preventDefault();
 
@@ -246,7 +262,7 @@ class LeFormatter {
 
 			if (config.booru) {
 				paste = this.#toNetwork(paste);
-				paste = paste.replace(/\s*[\d.]+[kM]\s*|(?:^|,|\s+)\d+(?:\s+|,|\?|$)|[\?\+\-]\s+/g, ", ");
+				paste = paste.replace(/\s*[\d.]+[kM]\s*|[\?\+\-]\s+/g, ", ");
 				for (const excl of ["Artist", "Characters", "Character", "Copyright", "Tags", "Tag", "General"])
 					paste = paste.replace(excl, "");
 

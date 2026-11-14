@@ -13,6 +13,7 @@ Sometimes, when you type too fast or copy prompts from all over the places, you 
 ## Features
 - [x] Works in both `txt2img` and `img2img`
 - [x] Works in both `Positive` and `Negative`, as well as `Hires. fix` prompts
+  - Structured JSON prompts (optionally followed with LoRAs) are ignored
 - [x] Remove extra **spaces** and **commas**
 - [x] Fix misplaced **brackets**, **commas**, and **periods**
 - [x] Enable `Remove Duplicates` to remove identical tags found in the prompts
@@ -28,7 +29,7 @@ Sometimes, when you type too fast or copy prompts from all over the places, you 
 - [x] Press `Alt` + `Shift` + `F` to manually trigger formatting
 - [x] Format the text pasted from clipboard
   - [x] Clean up unwanted texts when pasting from Booru sites
-    - supports [danbooru](https://safebooru.donmai.us/) and [gelbooru](https://gelbooru.com/)
+    - supports [danbooru](https://safebooru.donmai.us/)
 
 <p align="center"><img src="booru.png" width=512></p>
 
