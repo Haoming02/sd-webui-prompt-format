@@ -25,6 +25,10 @@ class pfConfigs {
             "txt2img_neg_prompt",
             "img2img_prompt",
             "img2img_neg_prompt",
+            "video_prompt",
+            "video_neg_prompt",
+            "audio_prompt",
+            "audio_neg_prompt",
             "hires_prompt",
             "hires_neg_prompt",
         ];

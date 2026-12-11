@@ -333,7 +333,16 @@ onUiLoaded(() => {
 	document.getElementById("quicksettings").after(formatter);
 
 	/** Expandable List of IDs in 1 place */
-	const IDs = ["txt2img_generate", "txt2img_enqueue", "img2img_generate", "img2img_enqueue"];
+	const IDs = [
+		"txt2img_generate",
+		"txt2img_enqueue",
+		"img2img_generate",
+		"img2img_enqueue",
+		"video_generate",
+		"video_enqueue",
+		"audio_generate",
+		"audio_enqueue",
+	];
 
 	for (const id of IDs) {
 		document.getElementById(id)?.addEventListener("click", () => {
